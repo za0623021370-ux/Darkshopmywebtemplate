@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Shop - Streetwear</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-left">
+        <div class="logo">DARK SHOP</div>
+        <div class="menu-links">
+            <a href="index.html" class="active" id="text-home">หน้าหลัก</a>
+        </div>
+    </div>
+    
+    <div class="search-bar">
+        <input type="text" id="searchInput" oninput="searchProduct()" placeholder="ค้นหาสินค้า แบรนด์ หรือชื่อสินค้า">
+    </div>
+
+    <div class="nav-right">
+        <div class="lang-select" id="lang-btn" onclick="toggleLanguage()">TH ⌄</div>
+        <a href="login.html" class="login-link" id="text-login">เข้าสู่ระบบ</a>
+    </div>
+</nav>
+
+<!-- รวมเนื้อหาหลักไว้ใน main เดียว เพื่อให้ Sidebar และ Product เรียงกันถูกต้อง -->
+<main class="container">
+    <!-- ส่วนแถบตัวกรองด้านข้าง -->
+    <aside class="sidebar">
+        <h3 id="text-filter">ตัวกรอง</h3>
+        <div class="filter-group">
+            <h4 id="text-category">หมวดหมู่</h4>
+            <ul>
+                <li><label><input type="checkbox"> shirt</label></li>
+                <li><label><input type="checkbox"> hoodie</label></li>
+                <li><label><input type="checkbox"> pants</label></li>
+                <li><label><input type="checkbox"> accessories</label></li>
+            </ul>
+        </div>
+        <div class="filter-group">
+            <h4 id="text-price">ราคา</h4>
+            <input type="range" min="0" max="20000" class="price-slider">
+        </div>
+    </aside>
+
+    <!-- ส่วนเนื้อหาหลักสินค้า -->
+    <section class="products-centered">
+        <div class="product-grid" id="product-grid">
+            <!-- การ์ดสินค้า 1 -->
+            <div class="product-card">
+                <div class="product-img"><img src="1 clothe.jpg" alt="Product"></div>
+                <div class="product-info">
+                    <p class="brand">Angelcalling</p>
+                    <p class="name">Angelcalling Y2k shirt white</p>
+                    <p class="price">฿2,200</p>
+                </div>
+            </div>
+            <!-- การ์ดสินค้า 2 -->
+            <div class="product-card">
+                <div class="product-img"><img src="2 clothe.jpg" alt="Product"></div>
+                <div class="product-info">
+                    <p class="brand">Angelcalling</p>
+                    <p class="name">Angelcalling Y2k shirt black girl</p>
+                    <p class="price">฿2,400</p>
+                </div>
+            </div>
+             <div class="product-card">
+                <div class="product-img"><img src="3 clothe.jpg" alt="Product"></div>
+                <div class="product-info">
+                    <p class="brand">Angelcalling</p>
+                    <p class="name">Angelcalling Y2k shirt black </p>
+                    <p class="price">฿2,200</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="4 clothe.jpg" alt="Product"></div>
+                <div class="product-info">
+                    <p class="brand">Angelcalling</p>
+                    <p class="name">Angelcalling Y2k Jeans</p>
+                    <p class="price">฿1,800</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="5 clothe.jpg" alt="Product"></div>
+                <div class="product-info">
+                    <p class="brand">Angelcalling</p>
+                    <p class="name">Angelcalling Y2k shirt AFFLICTION</p>
+                    <p class="price">฿3,200</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="6 clothe.jpg" alt="Product"></div>
+                <div class="product-info">
+                    <p class="brand">Angelcalling</p>
+                    <p class="name">Angelcalling Y2k shirt HYSTEBIC</p>
+                    <p class="price">฿2,200</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="7 clothe.jpg" alt="Product"></div>
+                <div class="product-info">
+                    <p class="brand">Angelcalling</p>
+                    <p class="name">Angelcalling Y2k shirt i wish was real</p>
+                    <p class="price">฿2,200</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="8 clohte.jpg" alt="Product"></div>
+                <div class="product-info">
+                    <p class="brand">Angelcalling</p>
+                    <p class="name">Angelcalling Polo Music heals me</p>
+                    <p class="price">฿2,200</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main> <!-- ปิดส่วนเนื้อหาตรงนี้ เพื่อไม่ให้ Footer มาปนข้างใน -->
+
+<!-- ส่วนล่างสุดของเว็บไซต์ (Footer) -->
+<footer class="main-footer">
+    <div class="footer-container">
+        <!-- คอลัมน์ที่ 2: บริการลูกค้า -->
+        <div class="footer-col">
+            <h3>บริการลูกค้า</h3>
+            <ul>
+                <li><a href="#">การจัดส่งสินค้า</a></li>
+                <li><a href="#">นโยบายการคืนเงิน</a></li>
+                <li><a href="#">การยกเลิกคำสั่งซื้อ</a></li>
+                <li><a href="#">คำถามที่พบบ่อย (FAQ)</a></li>
+            </ul>
+        </div>
+
+        <!-- คอลัมน์ที่ 3: ร่วมธุรกิจกับเรา -->
+        <div class="footer-col">
+            <h3>ร่วมธุรกิจกับเรา</h3>
+            <ul>
+                <li><a href="#">สมัครเป็นตัวแทนขาย</a></li>
+                <li><a href="#">โปรโมตสินค้ากับเรา</a></li>
+                <li><a href="#">พาร์ทเนอร์แบรนด์</a></li>
+            </ul>
+        </div>
+
+        <!-- คอลัมน์ที่ 4: ความช่วยเหลือ -->
+        <div class="footer-col">
+            <h3>ความช่วยเหลือ</h3>
+            <ul>
+                <li><a href="#">บัญชีของคุณ</a></li>
+                <li><a href="#">ติดตามสถานะสินค้า</a></li>
+                <li><a href="#">ความปลอดภัยในการชำระเงิน</a></li>
+                <li><a href="#">ศูนย์ช่วยเหลือ</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ส่วนลิขสิทธิ์ด้านล่างสุด -->
+    <div class="footer-bottom">
+        <p>&copy; 2024 DARK SHOP Streetwear Thailand. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

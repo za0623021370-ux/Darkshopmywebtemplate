@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - DARK SHOP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+
+    <!-- Navbar เหมือนหน้าหลักเพื่อให้กดกลับไปดูสินค้าได้ -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">DARK SHOP</div>
+            <div class="menu-links">
+                <a href="index.html">หน้าหลัก</a>
+            </div>
+        </div>
+        <div class="nav-right">
+             <div class="lang-select">TH ⌄</div>
+             <a href="login.html" class="login-link active-btn">เข้าสู่ระบบ</a>
+        </div>
+    </nav>
+
+    <!-- ส่วนเนื้อหา Login -->
+    <div class="login-page-container">
+        <div class="login-box">
+            <div class="login-logo-circle">DS</div>
+            <h2>เข้าสู่ระบบ DARK SHOP</h2>
+            
+            <form action="index.html"> <!-- พอกด Login ให้กลับไปหน้าหลัก -->
+                <div class="input-group">
+                    <label>อีเมล</label>
+                    <input type="email" placeholder="อีเมลของคุณ" required>
+                </div>
+                <div class="input-group">
+                    <label>รหัสผ่าน</label>
+                    <input type="password" placeholder="รหัสผ่านของคุณ" required>
+                </div>
+                
+                <a href="#" class="forgot-pw">ลืมรหัสผ่าน?</a>
+                <button type="submit" class="btn-login-submit">เข้าสู่ระบบด้วยอีเมล</button>
+            </form>
+
+            <div class="divider"><span>หรือ</span></div>
+
+            <div class="social-login">
+                <!-- เพิ่มแท็ก img ไว้ข้างหน้าข้อความเดิม -->
+                <button class="social-btn">
+                    <img src="facebook.jpg" alt="" class="btn-icon"> Facebook
+                </button>
+                <button class="social-btn">
+                    <img src="google.jpg" alt="" class="btn-icon"> Google
+                </button>
+                <button class="social-btn">
+                    <img src="apple.jpg" alt="" class="btn-icon"> Apple
+                </button>
+            </div>
+
+            <p class="register-text">ยังไม่มีบัญชี? <a href="#">สมัครสมาชิก</a></p>
+        </div>
+    </div>
+
+</body>
+</html>

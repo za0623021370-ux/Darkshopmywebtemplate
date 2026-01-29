@@ -1,0 +1,440 @@
+/* กำหนดค่าเริ่มต้นและฟอนต์ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* พื้นหลังเว็บทั้งหมดเป็นสีดำเข้ม */
+body {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* จัดสไตล์ Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    border-bottom: 1px solid #333; /* เส้นขอบบางๆ สีเทาเข้ม */
+    background-color: #000;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo { font-size: 24px; font-weight: bold; letter-spacing: 2px; }
+
+.search-bar input {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    width: 300px;
+}
+
+/* จัดเลย์เอาต์หลักเป็น 2 คอลัมน์ (Sidebar + Products) */
+.container {
+    display: flex;
+    padding: 40px 5%;
+}
+
+/* สไตล์ Sidebar */
+.sidebar {
+    width: 250px;
+    padding-right: 20px;
+}
+
+.filter-group { margin-bottom: 30px; }
+.filter-group h4 { margin-bottom: 10px; color: #888; }
+.filter-group ul { list-style: none; }
+.filter-group li { margin: 8px 0; font-size: 14px; }
+
+/* ส่วนแสดงสินค้า */
+.products { flex: 1; }
+
+.product-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+/* สร้าง Grid สินค้า */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* ปรับขนาดอัตโนมัติตามหน้าจอ */
+    gap: 20px;
+}
+
+/* สไตล์ Card สินค้าแต่ละชิ้น */
+.product-card {
+    background-color: #0a0a0a;
+    border: 1px solid #1a1a1a;
+    transition: transform 0.3s ease; /* เพิ่ม Effect เวลาเอาเม้าส์ไปวาง */
+}
+
+.product-card:hover {
+    transform: translateY(-5px); /* ขยับขึ้นเล็กน้อย */
+    border-color: #444;
+}
+
+.product-img img {
+    width: 100%;
+    display: block;
+}
+
+.product-info { padding: 15px; }
+.brand { font-size: 12px; color: #888; text-transform: uppercase; }
+.name { font-size: 15px; margin: 5px 0; font-weight: 500; }
+.price { font-weight: bold; color: #ffffff; }
+
+/* ปรับแต่งสำหรับมือถือ */
+@media (max-width: 768px) {
+    .container { flex-direction: column; }
+    .sidebar { width: 100%; margin-bottom: 30px; }
+    .search-bar { display: none; }
+}
+/* จัดการ Navbar เพิ่มเติม */
+.nav-left { display: flex; align-items: center; gap: 30px; }
+.menu-links a { 
+    text-decoration: none; color: #888; font-weight: 500; 
+}
+.menu-links a.active { color: #fff; border-bottom: 2px solid #fff; padding-bottom: 5px; }
+
+/* จัดเลย์เอาต์หน้า Login */
+.login-page {
+    background-color: #121212; /* พื้นหลังหน้าล็อกอินให้เทานิดๆ เพื่อให้กล่องสีดำเด่นขึ้น */
+}
+
+.login-container {
+    display: flex; justify-content: center; align-items: center; min-height: 80vh; padding: 20px;
+}
+
+.login-box {
+    background-color: #000;
+    padding: 40px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    border: 1px solid #333;
+}
+
+.login-logo { font-size: 30px; font-weight: bold; margin-bottom: 20px; }
+
+.input-group { text-align: left; margin-bottom: 15px; }
+.input-group label { display: block; color: #888; font-size: 14px; margin-bottom: 5px; }
+.input-group input {
+    width: 100%; padding: 12px; background: transparent; border: 1px solid #333; color: white; border-radius: 5px;
+}
+
+.btn-login {
+    width: 100%; padding: 12px; background: #fff; color: #000; border: none; border-radius: 5px;
+    font-weight: bold; cursor: pointer; margin-top: 15px;
+}
+
+.divider { margin: 25px 0; position: relative; border-bottom: 1px solid #333; }
+.divider span { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #000; padding: 0 10px; color: #555; }
+
+.social-login { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; }
+.social-btn {
+    width: 50px; height: 50px; border-radius: 50%; border: 1px solid #333; background: transparent; color: white; cursor: pointer;
+}
+
+.register-text a { color: #fff; text-decoration: underline; }
+/* --- ส่วน Navbar ใหม่ --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: #000;
+    border-bottom: 1px solid #222;
+}
+
+.nav-left { display: flex; align-items: center; gap: 30px; }
+.logo { font-size: 20px; font-weight: bold; letter-spacing: 1px; }
+
+.menu-links a {
+    color: #888;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.menu-links a.active, .menu-links a:hover { color: #fff; }
+
+.search-bar input {
+    width: 400px;
+    padding: 10px 15px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 5px;
+}
+
+.nav-right { display: flex; align-items: center; gap: 20px; }
+.lang-select { font-size: 14px; color: #fff; cursor: pointer; }
+
+/* ปุ่มเข้าสู่ระบบแบบขอบมนตามรูปที่ 1 */
+.login-link-btn {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 8px; /* ความมนของขอบ */
+    text-decoration: none;
+    font-size: 14px;
+    border: 1px solid #333;
+}
+
+/* --- ส่วนหน้า Login --- */
+.login-container {
+    height: 80vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    background: #000;
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid #222;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.login-logo-circle {
+    width: 50px;
+    height: 50px;
+    background: #fff;
+    color: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-weight: bold;
+}
+
+.input-group { text-align: left; margin-bottom: 15px; }
+.input-group label { display: block; font-size: 12px; color: #888; margin-bottom: 5px; }
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    background: #111;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 5px;
+}
+
+.btn-login-submit {
+    width: 100%;
+    padding: 12px;
+    background: #fff;
+    color: #000;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.reg-link { margin-top: 20px; font-size: 13px; color: #888; }
+/* จัด Navbar ให้เหมือนกัน */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: #000;
+    border-bottom: 1px solid #222;
+}
+
+.nav-left, .nav-right { display: flex; align-items: center; gap: 20px; }
+.logo { font-size: 20px; font-weight: bold; color: white; }
+.menu-links a { color: #888; text-decoration: none; font-size: 14px; }
+.menu-links a.active { color: white; }
+
+/* ปุ่มเข้าสู่ระบบแบบขอบมน */
+.login-link {
+    background: #1a1a1a;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    border: 1px solid #333;
+}
+
+/* ส่วนหน้า Login แยกต่างหาก */
+.login-page-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.login-box {
+    background: #000;
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid #222;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.login-logo-circle {
+    width: 50px; height: 50px; background: white; color: black;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px; font-weight: bold;
+}
+
+.input-group { text-align: left; margin-bottom: 15px; }
+.input-group label { color: #888; font-size: 12px; display: block; margin-bottom: 5px; }
+.input-group input {
+    width: 100%; padding: 12px; background: #111; border: 1px solid #333;
+    color: white; border-radius: 5px;
+}
+
+.btn-login-submit {
+    width: 100%; padding: 12px; background: white; color: black;
+    border: none; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 15px;
+}
+
+.divider { margin: 20px 0; border-bottom: 1px solid #222; position: relative; }
+.divider span { position: absolute; top: -10px; left: 40%; background: #000; padding: 0 10px; color: #444; font-size: 12px; }
+
+.social-login { display: flex; gap: 10px; margin-bottom: 20px; }
+.social-btn { flex: 1; padding: 10px; background: #111; border: 1px solid #333; color: white; cursor: pointer; border-radius: 5px; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+body { background-color: #000; color: #fff; }
+
+/* Navbar - เหมือนเดิม */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 5%; background: #000; border-bottom: 1px solid #222;
+    position: sticky; top: 0; z-index: 100;
+}
+.nav-left { display: flex; align-items: center; gap: 20px; }
+.logo { font-size: 18px; font-weight: bold; }
+.menu-links a { color: #888; text-decoration: none; font-size: 14px; margin-right: 10px; }
+.menu-links a.active { color: #fff; }
+
+.search-bar { flex: 1; display: flex; justify-content: center; }
+.search-bar input {
+    width: 80%; max-width: 500px; padding: 10px 15px;
+    background: #111; border: 1px solid #444; color: #fff; border-radius: 6px;
+}
+
+.nav-right { display: flex; align-items: center; gap: 15px; }
+.lang-select { cursor: pointer; font-size: 14px; }
+.login-link {
+    background: #1a1a1a; color: white; padding: 8px 18px;
+    border-radius: 8px; text-decoration: none; font-size: 13px; border: 1px solid #333;
+}
+
+/* --- ส่วนที่ปรับปรุงใหม่เพื่อให้สินค้าอยู่ตรงกลาง --- */
+
+.container {
+    width: 100%;
+    padding: 40px 5%;
+}
+
+.products-centered {
+    display: flex;
+    justify-content: center; /* จัดเนื้อหาภายใน (Grid) ให้เด้งมาอยู่ตรงกลาง */
+    width: 100%;
+}
+
+.product-grid {
+    display: grid;
+    /* ปรับขนาดสินค้าให้เท่ากัน และเรียงตามความกว้างหน้าจอ */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 1100px; /* จำกัดความกว้างรวมเพื่อให้สินค้าไม่กระจายกว้างเกินไปในจอคอม */
+}
+
+.product-card { background: #000; transition: 0.3s; }
+.product-img img { width: 100%; display: block; border-radius: 4px; }
+.product-info { padding: 15px 0; text-align: left; }
+.brand { font-size: 10px; color: #666; text-transform: uppercase; }
+.name { font-size: 14px; margin: 5px 0; color: #fff; }
+.price { font-weight: bold; }
+/* --- ส่วนตกแต่ง Footer --- */
+.main-footer {
+    background-color: #111; /* สีพื้นหลังเทาเข้มมาก (ไม่ดำสนิทเพื่อให้แยกจากส่วนเนื้อหา) */
+    padding: 60px 5% 30px 5%;
+    border-top: 1px solid #222; /* เส้นแบ่งบางๆ ด้านบน */
+    margin-top: 50px; /* เว้นระยะห่างจากส่วนสินค้า */
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; /* จัดคอลัมน์ให้กระจายตัวเท่าๆ กัน */
+    flex-wrap: wrap; /* ถ้าย่อหน้าจอให้คอลัมน์ตกลงมาข้างล่างได้ */
+    gap: 30px;
+}
+
+.footer-col {
+    flex: 1; /* ให้แต่ละคอลัมน์กว้างเท่ากัน */
+    min-width: 200px; /* ป้องกันคอลัมน์แคบเกินไปในมือถือ */
+}
+
+.footer-col h3 {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.footer-col ul {
+    list-style: none; /* เอาจุดหน้าลิสต์ออก */
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px; /* เว้นระยะระหว่างบรรทัด */
+}
+
+.footer-col ul li a {
+    color: #999; /* สีตัวอักษรสีเทา */
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s; /* ให้เวลาเม้าส์ชี้แล้วเปลี่ยนสีดูนุ่มนวล */
+}
+
+/* เวลาเอาเม้าส์ไปวางที่ลิ้งค์ */
+.footer-col ul li a:hover {
+    color: #fff; /* เปลี่ยนเป็นสีขาว */
+    text-decoration: underline; /* เพิ่มเส้นใต้ */
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid #222;
+    color: #555;
+    font-size: 12px;
+}
+/* ส่วนที่เพิ่มเพื่อจัดการไอคอนในปุ่ม */
+.social-btn {
+    display: flex;           /* จัดให้รูปกับข้อความอยู่แนวนอน */
+    align-items: center;     /* จัดให้อยู่กึ่งกลางแนวตั้ง */
+    justify-content: center; /* จัดให้อยู่กึ่งกลางแนวนอน */
+    gap: 10px;               /* ระยะห่างระหว่างรูปกับตัวอักษร */
+}
+
+.btn-icon {
+    width: 18px;             /* ขนาดความกว้างของไอคอน */
+    height: 18px;            /* ขนาดความสูงของไอคอน */
+    object-fit: contain;     /* ป้องกันรูปบิดเบี้ยว */
+}
